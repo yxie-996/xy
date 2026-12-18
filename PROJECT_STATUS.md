@@ -2,6 +2,12 @@
 
 新对话先读本文件，再核对 main 最新提交及线上版本。每阶段完成后更新本文件。修改任何已有文件前先备份，保留原件，在副本上工作。
 
+## 2026-12-18 · v5 语音与触控
+
+- main 入口 rescue/index.html 及同目录 8 个 *-v5-*.js 音频文件，地址 https://yxie-996.github.io/xy/rescue/ 。本地原件备份 town4.html，上一版提交 fdc8a014427e3974ae31add3f7fb62a85427cf38。本地 town5.html 是单文件版，split5.cjs 生成 qa-next/site5 发布目录。
+- 加入 55 条合成结束语、家长结束语配音、按场景轮换与触摸高亮修正。保留键盘焦点。
+- qa5.mjs 306 回合通过，checksite5.cjs 226 段语音解码通过，四种尺寸模拟触屏的装备上车 48 回合通过。后续需要真机试听和检查触控。
+
 ## 2026-12-18 · v4 发布版
 
 - main 的 rescue/index.html 对应本地 town4.html，Git blob 172b6fec8800b94cf37509894a0b3445ef907641。发布地址 https://yxie-996.github.io/xy/rescue/ 。发布前完整备份为本地 publish-town4 副本，提交 876fe59ca7a39887da38a15f076a9d319b18cecc。
