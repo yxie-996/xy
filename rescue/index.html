@@ -26,6 +26,28 @@ main{gap:1vmin;padding:1vmin 3vmin 3vmin}header button{min-height:36px}
 h1{font-size:1.25em}#ask{padding:.2em .4em;min-height:36px}
 }
 </style><style>
+.action .yard .trucks{display:flex;position:absolute;left:3%;top:5%;width:56%;height:33%;gap:8%}
+.action .yard .trucks button{width:45%;height:100%;padding:0;animation-duration:.8s}
+.yard .trucks .thing{font-size:min(70cqw,67cqh);line-height:1}
+.yard .trucks svg{height:82%;width:90%}
+.action .yard .trucks button.shine{border-color:#ffc629}
+.action .night .city,.night .incident{filter:brightness(.52) saturate(.85)}
+.action .city,.action .incident{transition:filter .6s}
+.beam{position:absolute;inset:0;background:radial-gradient(ellipse 22% 36% at 83% 24%,#fffede 15%,#fff18080 74%,transparent);animation:findBag .7s both}
+.beam:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fffbd1,#ffeb6d99);clip-path:polygon(28% 17%,85% 3%,85% 45%,28% 24%)}
+.action .spot.found{animation:returnBag .85s ease-in-out both}
+@keyframes returnBag{to{transform:translate(-32%,84%) scale(.54);opacity:0}}
+@keyframes findBag{from{transform:translate(-38%,25%)}}
+.aid{position:absolute;display:grid;place-items:center;left:14%;top:6%;width:28%;height:29%;font-size:min(12cqw,21cqh);border-radius:50%;background:#fffcea;animation:bring .55s ease-out both}
+.aid svg{width:90%;height:90%}
+@keyframes bring{from{transform:translateY(-80%) scale(.4)}70%{transform:translateY(5%) scale(1.1)}}
+.aid.applied{animation:applyAid .85s both}
+@keyframes applyAid{to{transform:translate(180%,10%) scale(.5);opacity:0}}
+.action .spot.done{animation:none;background:none;box-shadow:none;border:0}
+.action .spot.reunion{animation:meet .9s both}
+@keyframes meet{to{transform:translate(-42%,75%) scale(1.3)}}
+.action .spot.doused{animation:douse 1.2s both}
+@keyframes douse{35%{transform:scale(1.1)}to{transform:scale(0);opacity:0}}
 
 #grid #team{min-height:0;grid-column:1/-1;grid-row:1;flex-direction:row;background:#ffdb6a;gap:1.4vmin;font-size:1.15em;white-space:nowrap}
 
@@ -70,18 +92,28 @@ h1{font-size:1.25em}#ask{padding:.2em .4em;min-height:36px}
 .celebrate{display:flex;justify-content:space-evenly;color:#ffca19;font-size:8vmin;text-shadow:0 2px white}.celebrate span{animation:starsUp 1.5s both}@keyframes starsUp{from{transform:translateY(63%) rotate(-60deg);opacity:0}38%{opacity:1}to{transform:translateY(-10%);opacity:0}}
 main:has(.hq,.mission){min-height:0}main:has(.hq,.mission) #stars{font-size:min(5vw,4.2vh);letter-spacing:0;color:#b15a05;-webkit-text-stroke:0}
 @media(max-height:490px){.mission,.hq{font-size:15px}.prompt{font-size:16px;padding:1px}.hq small{display:none}.hq button{flex-direction:row}.mini{width:52%;height:90%}.hq button:first-child .mini{width:60%}}
-.van,.work{grid-template: minmax(0,1fr)/minmax(0,1fr)}.trucks svg[style*="overflow"]{width:auto;height:94%;max-width:97%;flex:none}.trucks button{container-type:size}.trucks button>svg[style*="overflow"]{width:min(96cqw,calc(94cqh * var(--ratio,1)));height:auto;max-height:94cqh}.action .van{height:55%;bottom:7%}.action .incident{bottom:23%}.mission .van.shine{left:3%!important}.spray.stairs{animation:reach .72s both}.spray.stairs path{animation:none;stroke-dasharray:none}@keyframes reach{from{clip-path:inset(0 71% 0 0)}to{clip-path:inset(0 12% 0 0)}}.spot{z-index:1}.van.transport{animation-delay:1.12s}</style><main>
+.van,.work{grid-template: minmax(0,1fr)/minmax(0,1fr)}.trucks svg[style*="overflow"]{width:auto;height:94%;max-width:97%;flex:none}.trucks button{container-type:size}.trucks button>svg[style*="overflow"]{width:min(96cqw,calc(94cqh * var(--ratio,1)));height:auto;max-height:94cqh}.action .van{height:55%;bottom:7%}.action .incident{bottom:23%}.mission .van.shine{left:3%!important}.spray.stairs{animation:reach .72s both}.spray.stairs path{animation:none;stroke-dasharray:none}@keyframes reach{from{clip-path:inset(0 71% 0 0)}to{clip-path:inset(0 12% 0 0)}}.spot{z-index:1}.van.transport{animation-delay:1.12s}
+.trucks.multi{gap:1.4%}.multi button{width:auto;flex:1;min-width:0;padding:1vmin;display:grid;place-items:center;grid-template:minmax(0,1fr)/100%}
+.multi button>svg{height:96%;width:97%}.sample{position:absolute;top:2%;right:2%;width:23%;height:24%;background:#fff;border-radius:2vmin;box-shadow:0 2px 5px #2342}.sample svg{width:100%;height:100%}
+.fit{transform-origin:center;transform-box:fill-box;animation:fit .79s both}.fit.tire{animation-name:tire}
+@keyframes fit{from{transform:translate(54px,-85px) rotate(25deg) scale(1.4)}65%{transform:translateY(3px) scale(.94)}82%{transform:translateY(-3px) scale(1.06)}}
+@keyframes tire{from{transform:translateX(-120px) rotate(-280deg)}75%{transform:translateX(4px) rotate(9deg)}}
+.spark{transform-origin:center;transform-box:fill-box;animation:flash .54s .52s both}@keyframes flash{from{opacity:0;transform:scale(.3)}35%{opacity:1}to{opacity:0;transform:scale(1.65)}}
+.work.done{animation:spring .52s .78s both}@keyframes spring{40%{transform:translateY(-5%) rotate(-2deg)}70%{transform:translateY(1%)}}
+@media(orientation:portrait){.mission.build{grid-template-rows:39% 16% 39%}.build .trucks.multi{display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr));gap:3%}.build .multi button{width:100%}.build .work{inset:14% 3% 0;width:94%;height:86%}}
+</style><main>
 <svg id="land" viewBox="0 0 1000 800" preserveAspectRatio="none"><circle cx="881" cy="156" r="54" fill="#ffdb58"/><path fill="white" d="M55 190a32 32 0 0 1 35-42 55 55 0 0 1 107 8q60-6 51 34Z M727 210q-5-42 48-35a42 42 0 0 1 80 10q40-5 43 25Z"/><path fill="#7dcfad" d="M0 320Q150 203 430 440Q800 201 1000 318V550H0Z"/><path fill="#b6e474" d="M0 395Q300 338 600 420Q800 430 1000 365V800H0Z"/><path stroke="#657b91" stroke-width="82" d="M0 785H1000"/><path stroke="white" stroke-dasharray="50 35" stroke-width="9" d="M0 785H1000"/></svg>
 <header><b>🚧 嘟嘟汽车小镇</b><span id="stars"></span><button id="sound" aria-label="声音">🔊</button></header>
 <nav><button>找一样</button><button>猜影子</button><button>谁来帮忙</button></nav>
 <div id="scene"></div><button id="ask"></button><section></section><div></div></main>
 <script>
 const $=s=>document.querySelector(s),names=['挖掘机','消防车','翻斗车','公交车','搅拌车','小汽车'],jobs=['谁能挖个大坑？','谁能喷水灭火？','谁能抬起车斗倒沙子？','谁来车站接好多乘客？','谁的大罐子能搅拌混凝土？','谁是小汽车？'],icons=['⛏️','🔥','⛰️','🚏','🏗️','🏠']
+var rails='<g stroke="#693713" stroke-width="3" stroke-linejoin="round" fill="#ffbb37">'+Array.from({length:7},(_,i)=>'<rect x="'+(14+i*21)+'" y="4" width="7" height="24" rx="2"/>').join('')+'<rect x="2" y="1" width="160" height="7" rx="3"/><rect x="2" y="24" width="160" height="7" rx="3"/><path stroke="#fff4b3" stroke-width="2" d="M8 4H155 M8 27H155"/></g>'
 function car(i,black=false){
 let c=['#ffb81b','#ff5146','#36bb83','#ffbd24','#5289fa','#fc7450'][i],ink='#203d59',r=(x,y,w,h,f,a=6)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+a+'" fill="'+f+'"/>',p=(d,f)=>'<path d="'+d+'" fill="'+f+'"/>',circle=(x,y,a,f)=>'<circle cx="'+x+'" cy="'+y+'" r="'+a+'" fill="'+f+'"/>',glass='#aff1ff',cab=p('M188 124V54Q188 46 198 46H236Q247 46 251 56L269 94V124Z',c)+p('M202 90V59H238L253 90Z',glass)+r(242,101,24,13,'#fff3aa'),w=x=>circle(x,129,24,ink)+circle(x,129,12,'#ebf7ff')+circle(x,129,4,'#748aa2')
 let body=[
 p('M128 85L195 11L222 14L268 96L253 102L207 37L159 103Z',c)+p('M252 84L278 95Q286 140 222 126L245 113Z',c)+r(27,74,143,45,c,12)+r(76,29,73,65,c)+r(89,41,47,40,glass)+r(20,109,165,42,ink,21)+[48,84,120,156].map(x=>circle(x,130,11,'#adbfcb')).join(''),
-r(21,53,176,72,c)+r(34,65,82,50,'#e5eef2')+p('M35 81H115M35 98H115','none')+circle(154,88,22,'#fff')+circle(154,88,11,c)+r(213,30,21,16,'#529aff')+r(24,21,166,25,'white')+[46,74,102,130,158].map(x=>p('M'+x+' 21v25','none')).join('')+cab,
+r(21,53,176,72,c)+r(34,65,82,50,'#e5eef2')+p('M35 81H115M35 98H115','none')+circle(154,88,22,'#fff')+circle(154,88,11,c)+r(213,30,21,16,'#529aff')+'<g transform="translate(24 18)">'+rails+'</g>'+cab,
 cab+p('M18 42H181L164 108H45Z','#ffc22c')+p('M60 59l8 32M101 59v32M142 59l-8 32','none'),
 r(19,30,258,98,c,20)+[33,94,155,216].map(x=>r(x,44,48,44,glass)).join('')+r(22,96,252,13,'ivory'),
 cab+p('M25 45L58 15H132L174 55L151 103H61Z','white')+p('M70 16H99L70 103H60L46 82ZM132 16L154 37L131 103H102Z',c),
@@ -360,6 +392,7 @@ function beginTeam(i){
  mode2=i;pos2=0
  let a=shuffle([0,1,2]),b=shuffle([0,1,2]);if(b[0]===a[2])b.push(b.shift())
  steps2=a.concat(b)
+ if(i===3)steps2=shuffle([0,1,2,3,4,5,6,7]).slice(0,6)
  teamRound()
 }
 function ladder(manual){
@@ -397,6 +430,7 @@ function teamRound(){
    };row.append(b)})
  }
  function vehicle(extra=''){return '<div class="van '+extra+'">'+emergency(v)+'</div>'}
+ const toolIcon=x=>x===8?rackIcon():x===0?medbox:x===6?whistle:'<span class="thing">'+kit[x]+'</span>'
  const pool=mode2+'-'+v
  if(mode2===0){
   const q=3*fresh(pool,15)+v
@@ -414,23 +448,47 @@ function teamRound(){
  }else if(mode2===1){
   const routes=[[40,41,42],[43,44,45],[36,37,38,39]][v],q=routes[fresh(pool,routes.length)]
   page.classList.add('action')
-  yard.innerHTML=city+'<button class="van shine">'+emergency(v)+'</button><div class="incident">'+['🏠','🌳','🏠','🗼','🧸','🐰','🐶','🚕','🎒','👦'][q-36]+'</div>'
+  yard.innerHTML=city+'<button class="van shine" aria-label="'+teams[v]+'">'+emergency(v)+'</button><div class="incident">'+['🏠','🌳','🏠','🗼','🧸','🐰','🐶','🚕','🌳','👦'][q-36]+'</div>'
+  if(q===44)yard.classList.add('night')
   tell(words[52])
   const van=yard.querySelector('.van')
   van.style.left='1%';van.onclick=()=>{
    van.onclick=null;van.classList.remove('shine');van.style.removeProperty('left');van.classList.add('go')
+   const tool=[null,8,8,8,2,3,1,null,5,null][q-36]
+   if(tool===null)return reveal()
+   yard.append(row)
+   tell(words[65+tool])
+   const other=shuffle([0,1,2,3,4,5,6,7,8,11].filter(x=>x!==tool))[0]
+   options([tool,other],tool,toolIcon,()=>{
+    row.remove()
+    if(q===44){
+     yard.classList.remove('night')
+     yard.insertAdjacentHTML('beforeend','<div class="beam"></div>')
+    }
+    yard.insertAdjacentHTML('beforeend','<div class="aid">'+(tool===8?rackIcon():kit[tool])+'</div>')
+    reveal()
+   },[words[78],words[79]])
+   for(const b of row.querySelectorAll('button'))b.setAttribute('aria-label',labels[b.hasAttribute('data-guide')?tool:other])
+   timer=setTimeout(()=>{if(valid()&&row.isConnected)row.querySelector('[data-guide]').classList.add('shine')},5000)
+  }
+  function reveal(){
+   clearTimeout(timer)
    const spot=document.createElement('button'),face=['🔥','🐱','🐶','🐿️','🧸','🐰','🐶','🚦','🎒','👦'][q-36]
    spot.className='spot';spot.textContent=face;yard.append(spot);spot.disabled=false
    const item=yard.querySelector('.incident')
    if(v===0||q===44||q===45)item.textContent=['🏥','🌳','🛝'][v===0?0:q===44?1:2]
    tell(words[q]);spot.onclick=()=>{
-    if(ended)return
+    if(ended||!valid())return
     spot.onclick=null;used(pool)
+    yard.querySelector('.aid')?.classList.add('applied')
+    if(q===36||q===43||q===45)spot.classList.add('done')
+    if(q===36)spot.classList.add('doused')
     if(q===36){yard.insertAdjacentHTML('beforeend','<svg class="spray" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M33 55 Q53 -3 85 25" fill="none" stroke="#168dda" stroke-width="2.7"/><path d="M33 54 Q53 -6 85 24" fill="none" stroke="white" stroke-width="1"/></svg>');spot.textContent='💦';spot.style.transition='scale .9s';spot.style.scale='.4'}
     else if(v===2){yard.insertAdjacentHTML('beforeend',ladder(true));spot.classList.add('rescued');spot.style.animationDelay='.75s'}
-    else if(v===0||q===44){spot.classList.add('rescued');if(v===0)van.classList.add('transport');else item.textContent='👮💛'}
+    else if(v===0){spot.classList.add('rescued');van.classList.add('transport')}
+    else if(q===44){spot.classList.add('found');item.textContent='👮💛'}
     else if(q===43){spot.textContent='🟢';item.style.transform='translateX(110%)'}
-    else{spot.textContent='👩‍👦';item.textContent='💛'}
+    else{spot.textContent='👩‍👦';spot.classList.add('reunion');item.textContent='💛'}
     finish(words[q===36?46:v===2?47:v===0?48:49+q-43],2800)
    }
   }
@@ -438,58 +496,120 @@ function teamRound(){
   const q=4*v+fresh(pool,4)
   yard.innerHTML=city+vehicle()+'<div class="incident">'+['👩‍⚕️','👮','👨‍🚒'][v]+'</div>'
   tell(words[65+q])
-  const item=x=>x===0?medbox:x===6?whistle:'<span class="thing">'+kit[x]+'</span>'
-  options([q,...shuffle(kit.map((_,i)=>i).filter(i=>i!==q)).slice(0,2)],q,x=>item(x)+labels[x],()=>{
+  const item=toolIcon
+  options([q,...shuffle(kit.map((_,i)=>i).filter(i=>i!==q)).slice(0,pos2<3?2:3)],q,x=>item(x)+labels[x],()=>{
    used(pool);yard.insertAdjacentHTML('beforeend','<div class="loot">'+item(q)+'</div>');yard.querySelector('.van').classList.add('transport');finish(words[77],2800)
   },[words[78],words[79]])
  }else workshop(v,yard,page,options,tell,finish)
 }
+
+function rackIcon(){return '<svg viewBox="0 0 160 145"><g transform="translate(80 72) rotate(-53) scale(.94 1.75) translate(-82 -16)">'+rails+'</g></svg>'}
+function buildOrders(ids,n){
+ if(!n)return [[]]
+ return ids.flatMap(i=>buildOrders(ids.filter(j=>j!==i),n-1).map(t=>[i,...t]))
+}
 function workshop(v,yard,page,options,tell,finish){
- const puzzle=mode2===3,hard=pos2>=3
- let vehicle=emergency(v)
- const boxes=[
- [[39,100,54,54,57],[109,5,70,27,58],[120,39,51,49,59],[54,35,56,56,61]],
- [[39,100,54,54,57],[101,13,68,26,58],[78,43,126,30,59],[118,72,52,48,62]],
- [[42,102,54,54,57],[210,27,27,21,58],[199,56,57,37,59],[21,18,172,31,60]]
- ][v]
- const pieces=puzzle?Array.from({length:hard?3:2},(_,j)=>[j*(hard?100:150),0,hard?100:150,160]):boxes
- const queue=puzzle?shuffle(pieces.map((_,i)=>i)):hard?[2,0,3]:[0,1]
- let remaining=queue.slice()
- function cut(i){
-  const [x,y,w,h]=pieces[i]
-  return vehicle.replace('0 0 300 160',x+' '+y+' '+w+' '+h).replace('<svg ','<svg style="overflow:hidden;--ratio:'+w/h+'" ')
+ const puzzle=mode2===3,count=2+Math.floor(pos2/2),fleet=i=>i<3?emergency(i):car([0,2,3,4,5][i-3])
+ const vehicle=fleet(v),row=page.querySelector('.trucks')
+ page.classList.add('build');row.classList.add('multi')
+ const parts=[
+ [54,54,57,'<circle cx="27" cy="27" r="25" fill="#223752"/><circle cx="27" cy="27" r="16" fill="#becfdd"/><circle cx="27" cy="27" r="7" fill="#5082a0"/><path d="M27 14v4m0 18v4M14 27h4m18 0h4"/>'],
+ [68,25,58,'<rect x="3" y="3" width="62" height="19" rx="6" fill="#ff403d"/><path d="M34 3H59Q65 3 65 9V22H34Z" fill="#3284ff"/><path stroke="white" d="M11 9h12m20 0h12"/>'],
+ [55,48,59,'<rect x="3" y="3" width="49" height="42" rx="7" fill="#75d9fa"/><path stroke="white" d="M13 26L28 11M21 32L36 17"/>'],
+ [164,32,60,rails],
+ [55,55,61,'<path fill="#f24642" stroke="#bd303a" d="M18 3H37V18H52V37H37V52H18V37H3V18H18Z"/>'],
+ [52,48,62,'<path fill="#ffce45" d="M26 3L49 10Q48 36 26 45Q4 36 3 10Z"/><path fill="#2859ab" stroke="none" d="M26 8l4 9 10 1-8 7 2 10-8-6-9 6 2-10-8-7 11-1Z"/>']]
+ const slots=[[[39,100],[110,5],[118,40],[54,35,4]],[[39,100],[101,13],[77,42,2,128,32],[118,72,5]],[[42,102],[209,26,1,29,23],[198,55,2,59,39],[20,17,3,172,33]]][v]
+ const shape=(k,x,y,w=parts[k][0],h=parts[k][1])=>'<g transform="translate('+x+' '+y+') scale('+w/parts[k][0]+' '+h/parts[k][1]+')" stroke="#203d59" stroke-width="4" stroke-linejoin="round">'+parts[k][3]+'</g>'
+ const icon=k=>k===3?rackIcon():'<svg viewBox="-4 -4 '+(parts[k][0]+8)+' '+(parts[k][1]+8)+'">'+shape(k,0,0)+'</svg>'
+ const deckKey='build3-'+mode2+'-'+v+'-'+count
+ const variants=buildOrders([0,1,2,3].slice(0,puzzle?count:4),count)
+ const order=variants[fresh(deckKey,variants.length)]
+ let left=order.slice()
+ const key=i=>puzzle?i:slots[i][2]??i
+ const cut=(i,c)=>fleet(c).replace('0 0 300 160',i*300/count+' 0 '+300/count+' 160').replace('<svg ','<svg style="overflow:hidden;--ratio:'+300/count/160+'" ')
+ const art=vehicle.slice(vehicle.indexOf('>')+1,-6)
+ function model(filled){
+ let html=art
+ if(!puzzle)for(const i of order)if(!left.includes(i)&&i!==filled){
+ const [x,y,,w,h]=slots[i]
+ html+=shape(key(i),x,y,w,h)
  }
- function model(filled=-1){
-  const art=vehicle.slice(vehicle.indexOf('>')+1,-6)
-  let cover=remaining.map((i,j)=>{
-   const [x,y,w,h]=pieces[i]
-   return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(puzzle?1:4)+'" stroke="'+(j?'#65849a':'#f6a51d')+'" stroke-dasharray="5 3" stroke-width="2.6" fill="'+(j?'#d0e4ed':'#fff0bb')+'" fill-opacity="'+(j?.83:.71)+'"/>'
-  }).join('')
-  if(filled>=0){
-   const [x,y,w,h]=pieces[filled]
-   cover+='<svg class="snap" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" viewBox="'+x+' '+y+' '+w+' '+h+'" style="overflow:hidden">'+art+'</svg>'
-  }
-  return '<svg viewBox="0 0 300 160">'+art+cover+'</svg>'
+ for(const i of [...left,...(filled==null?[]:[filled])]){
+ const k=key(i),[x,y,,w=parts[k][0],h=parts[k][1]]=puzzle?[i*300/count,0,k,300/count,160]:slots[i]
+ const active=i===left[0],snap=i===filled
+ const fig=puzzle?cut(i,v).replace('<svg ','<svg x="'+x+'" y="0" width="'+w+'" height="160" '):shape(k,x,y,w,h)
+ html+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(puzzle?0:4)+'" fill="'+(snap?'#dceaf2':active?'#ffedb0':'#dfedf7')+'" stroke="'+(snap?'none':active?'#f68b10':'#8db4cc')+'" stroke-width="3" stroke-dasharray="6 3"/>'
+ if(snap)html+='<g class="fit '+(!puzzle&&k===0?'tire':'')+'">'+fig+'</g><g transform="translate('+(x+w/2)+' '+(y+h/2)+')"><path class="spark" d="M-38 0h13M25 0h13M0 -38v13M0 25v13M-25 -25l9 9M25 -25l-9 9" stroke="#ffa000" stroke-width="5" stroke-linecap="round"/></g>'
+ else if(!puzzle)html+='<g style="filter:brightness(.35)" opacity=".42">'+fig+'</g>'
+ }
+ return '<svg viewBox="-4 -6 308 172">'+html+'</svg>'
  }
  yard.style.background='radial-gradient(#b8d7e7 1.4px,transparent 1.5px) 0 0/16px 16px,#f6fcff'
- function stage(filled=-1){
-  yard.innerHTML='<div class="work">'+model(filled)+'</div>'
-  let i=remaining[0]
-  if(i===undefined){
-   if(puzzle){yard.querySelector('.work').classList.add('roll');finish(words[56]);return}
-   page.classList.add('action');yard.style.background='';yard.innerHTML=city+'<button class="work shine">'+vehicle+'</button>'
-   tell(words[64]);let go=yard.querySelector('button')
-   go.onclick=()=>{go.onclick=null;go.className='work roll';finish(words[56],2300)}
-   return
-  }
-  tell(words[puzzle?(remaining.length===1?55:53):pieces[i][4]])
-  const choices=puzzle?pieces.map((_,j)=>j):[i,...shuffle([0,1,2,3].filter(j=>j!==i)).slice(0,hard?2:1)]
-  options(choices,i,j=>cut(j),()=>{
-   remaining.shift();stage(i)
-  },[words[puzzle?54:63],words[79]])
+ function stage(filled){
+ yard.innerHTML='<div class="work">'+model(filled)+'</div>'+(puzzle&&left.length?'<div class="sample">'+vehicle+'</div>':'')
+ if(!left.length){
+ if(puzzle){used(deckKey);yard.querySelector('.work').classList.add('roll');finish(words[56],2550);return}
+ page.classList.remove('build');page.classList.add('action');yard.style.background='';yard.innerHTML=city+'<button class="work shine">'+model()+'</button>'
+ tell(words[64]);let go=yard.querySelector('button')
+ go.onclick=()=>{go.onclick=null;used(deckKey);go.className='work roll';finish(words[56],2300)}
+ return
+ }
+ const i=left[0],k=key(i)
+ tell(words[puzzle?(left.length===1?55:53):parts[k][2]])
+ const others=shuffle([0,1,2,3,4,5,6,7].filter(j=>j!==v))
+ const choices=puzzle?[v,others[0],others[1],8+(i+1)%count]:[k,...shuffle([0,1,2,3,4,5].filter(j=>j!==k)).slice(0,3)]
+ options(choices,puzzle?v:k,j=>puzzle?(j>=8?cut(j-8,v):cut(i,j)):icon(j),()=>{
+ left.shift();row.innerHTML='';yard.innerHTML='<div class="work '+(!left.length?'done':'')+'">'+model(i)+'</div>'
+ timer=setTimeout(()=>{if(page.isConnected)stage()},left.length?820:1370)
+ },[words[puzzle?54:63],words[79]])
  }
  stage()
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function awardTeam(){
  medals++;try{localStorage.teamMedals=String(medals)}catch{}
  let gift=[18,19,20].find(i=>!bag.includes(i))
